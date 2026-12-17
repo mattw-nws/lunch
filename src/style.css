@@ -1,3 +1,28 @@
+.container-fluid > h1 {
+    height: 1.2em;
+}
+
+.container-fluid > h1 > img {
+    height: 100%;
+}
+
+.order-slider-container {
+    width: 150px;
+    height: 20px;
+    padding-left: 1em;
+    display: inline-block;
+}
+
+#loaded-features {
+    width: 0%;
+}
+
+#map,
+#hydrograph {
+    width: 100%;
+    height: 700px;
+}
+
 .noUi-tooltip {
     font: 700 12px / 12px Arial;
 }

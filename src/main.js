@@ -628,6 +628,29 @@ function updateFeaturesLoaded(addLoaded){
     }
 }
 
+function setupListeners(){
+    document.querySelectorAll('input[name="select"]').forEach(input => {
+        input.addEventListener('change', syncViews);
+    });
+    document.getElementById('model').addEventListener('change', () => {
+        syncViews();
+        dataLoadPlot();
+    });
+    document.querySelectorAll('input[name="series"], input[name="ylog"]').forEach(input => {
+        input.addEventListener('change', () => {
+            syncViews();
+            syncPlot();
+        });
+    });
+    document.getElementById('btn-sync').addEventListener('click', fullLoadPlot);
+}
+
+if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', setupListeners, {once: true});
+} else {
+    setupListeners();
+}
+
 
 // Load and Go...
 let configjson = builtin_config;
