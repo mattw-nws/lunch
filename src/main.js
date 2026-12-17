@@ -655,7 +655,7 @@ if(document.readyState === 'loading'){
 // Load and Go...
 let configjson = builtin_config;
 if(Object.keys(builtin_config).length <= 0){
-    let config = await fetch(new URL('config/lunch.json', window.location), fetchOptions);
+    let config = await fetch(new URL('../config/lunch.json', window.location), fetchOptions);
     configjson = await config.json();
 }
 const reaches_config = configjson.data_sources.reaches;
@@ -680,7 +680,7 @@ updateGageLayerStyle(nonlocals.gageLayer, opts);
     
 let modeldefsjson = builtin_model_defs;
 if(Object.keys(builtin_model_defs).length <= 0){
-    let modeldefs = await fetch(new URL('config/model_defs.json', window.location), fetchOptions);
+    let modeldefs = await fetch(new URL('../config/model_defs.json', window.location), fetchOptions);
     modeldefsjson = await modeldefs.json();
 }
 models = modeldefsjson;
