@@ -1,15 +1,26 @@
-import * as zarr from "https://cdn.jsdelivr.net/npm/zarrita@0.6.2/+esm";
-//import * as Plotly from 'https://cdn.jsdelivr.net/npm/plotly.js-dist/+esm';
-import "https://cdn.plot.ly/plotly-3.1.0.min.js"
+import './style.css';
 
-import { Map, View } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/+esm';
-import { transformExtent } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/proj/+esm';
-import { GeoJSON } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/format/+esm';
-import { Vector } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/source/+esm';
-import { Tile, VectorTile, Vector as VectorLayer } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/layer/+esm';
-//import WebGLVectorTileLayer from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/layer/WebGLVectorTile.js/+esm';
-import { OSM } from 'https://cdn.jsdelivr.net/npm/ol@10.6.1/source/+esm';
-import { PMTilesVectorSource } from 'https://cdn.jsdelivr.net/npm/ol-pmtiles@2.0.2/+esm';
+// These must remain EMPTY OBJECTS for fetch-based config files to work!
+import builtin_config from './assets/lunch.json';
+import builtin_model_defs from './assets/model_defs.json';
+
+import * as zarr from 'zarrita';
+import Plotly from 'plotly.js-dist-min';
+
+import { Map, View } from 'ol';
+import { transformExtent } from 'ol/proj';
+import { GeoJSON } from 'ol/format';
+import { Vector } from 'ol/source';
+import { Tile, VectorTile, Vector as VectorLayer } from 'ol/layer';
+//import WebGLVectorTileLayer from 'ol/layer/WebGLVectorTile';
+import { OSM } from 'ol/source';
+import { PMTilesVectorSource } from 'ol-pmtiles';
+
+import 'bootstrap/dist/css/bootstrap.min.css'
+import noUiSlider from 'nouislider';
+import 'nouislider/dist/nouislider.min.css'
+import 'ol/ol.css'
+
 
 const maxFeatures = 100;
 let loadedFeatures = 0;
@@ -619,8 +630,11 @@ function updateFeaturesLoaded(addLoaded){
 
 
 // Load and Go...
-let config = await fetch(new URL('config/lunch.json', window.location), fetchOptions);
-let configjson = await config.json();
+let configjson = builtin_config;
+if(Object.keys(builtin_config).length <= 0){
+    let config = await fetch(new URL('config/lunch.json', window.location), fetchOptions);
+    configjson = await config.json();
+}
 const reaches_config = configjson.data_sources.reaches;
 const gages_config = configjson.data_sources.gages;
 const totda_config = configjson.data_sources.totda;
@@ -640,9 +654,14 @@ map.addLayer(nonlocals.nwmLayer);
 map.addLayer(nonlocals.gageLayer);
 updateNwmLayerStyle(nonlocals.nwmLayer, opts);
 updateGageLayerStyle(nonlocals.gageLayer, opts);
-let modeldefs = await fetch(new URL('config/model_defs.json', window.location), fetchOptions);
-let modeldefsjson = await modeldefs.json();
+    
+let modeldefsjson = builtin_model_defs;
+if(Object.keys(builtin_model_defs).length <= 0){
+    let modeldefs = await fetch(new URL('config/model_defs.json', window.location), fetchOptions);
+    modeldefsjson = await modeldefs.json();
+}
 models = modeldefsjson;
+
 populateModelSelect();
 
 // Expose to window for debugging
