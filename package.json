@@ -1,0 +1,23 @@
+{
+  "name": "LUNCH",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.0",
+    "vite-plugin-singlefile": "2.3"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "nouislider": "^15.8.1",
+    "ol": "^10.11.0",
+    "ol-pmtiles": "^2.0.2",
+    "plotly.js-dist-min": "^3.7.0",
+    "zarrita": "^0.6.2"
+  }
+}

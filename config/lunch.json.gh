@@ -1,0 +1,14 @@
+{
+    "data_sources": {
+        "reaches": {
+            "url": "https://raw.githubusercontent.com/mattw-nws/lunch-data/refs/heads/main/nwmtiles/nwm_3_all_micro.pmtiles",
+            "attributions": ["NWM v3 Reaches"]
+        },
+        "gages": {
+            "url": "https://raw.githubusercontent.com/mattw-nws/lunch-data/refs/heads/main/gages/assim_gages_geo.json"
+        },
+        "totda": {
+            "url": "https://raw.githubusercontent.com/mattw-nws/lunch-data/refs/heads/main/totda/totda.zarr"
+        }
+    }
+}

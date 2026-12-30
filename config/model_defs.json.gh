@@ -1,0 +1,20 @@
+{
+    "sr": {
+        "name": "NWM 3.1 Short Range",
+        "steps": 18,
+        "storeUrl": "https://raw.githubusercontent.com/mattw-nws/lunch-data/refs/heads/main/models/20261230_1500/sr.zarr",
+        "root": null,
+        "ref_time": null,
+        "feature_ids": null,
+        "times": null
+    },
+    "ana_tm0": {
+        "name": "NWM 3.1 AnA T-0 (pivot)",
+        "steps": 24,
+        "storeUrl": "https://raw.githubusercontent.com/mattw-nws/lunch-data/refs/heads/main/models/20261230_1500/ana_tm0_r24.zarr",
+        "root": null,
+        "ref_time": null,
+        "feature_ids": null,
+        "times": null
+    }
+}
