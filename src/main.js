@@ -655,6 +655,7 @@ if(document.readyState === 'loading'){
 // Load and Go...
 let configjson = builtin_config;
 if(Object.keys(builtin_config).length <= 0){
+    // "Burned-in" config intended for singlefile builds. Usually, this will be empty and the config will be fetched from the server.
     let config = await fetch(new URL('../config/lunch.json', window.location), fetchOptions);
     configjson = await config.json();
 }
@@ -680,6 +681,7 @@ updateGageLayerStyle(nonlocals.gageLayer, opts);
     
 let modeldefsjson = builtin_model_defs;
 if(Object.keys(builtin_model_defs).length <= 0){
+    // "Burned-in" config intended for singlefile builds. Usually, this will be empty and the config will be fetched from the server.
     let modeldefs = await fetch(new URL('../config/model_defs.json', window.location), fetchOptions);
     modeldefsjson = await modeldefs.json();
 }
